@@ -13,36 +13,71 @@ import time
 from time import gmtime, strftime
 
 #coje los parametros de la herramienta
-dirPrin = arcpy.GetParameterAsText(0) # directorio de trabajo (ACTUALIZA_rasters)
-dirIni =  arcpy.GetParameterAsText(1) # directorio donde provincias con datos iniciales (Ruth-16_Cambios_mensuales)
-dirFin = arcpy.GetParameterAsText(2) # directorio con provincias que actualiza (RASTERS_CAP)
-dirLimp = arcpy.GetParameterAsText(3) # directorio donde prepara GDBs para geoprocesos (fss)
+if not arcpy.GetParameterAsText(0) or "jupyter" in arcpy.GetParameterAsText(0).lower():
+    print("--- EJECUTANDO MODO DESARROLLO EN VS CODE ---")
+    dirPrin = arcpy.GetParameterAsText(0) # directorio de trabajo (ACTUALIZA_rasters)
+    dirIni =  arcpy.GetParameterAsText(1) # directorio donde provincias con datos iniciales (Ruth-16_Cambios_mensuales)
+    dirFin = arcpy.GetParameterAsText(2) # directorio con provincias que actualiza (RASTERS_CAP)
+    dirLimp = arcpy.GetParameterAsText(3) # directorio donde prepara GDBs para geoprocesos (fss)
 
-dirSem = arcpy.GetParameterAsText(4) # directorio con provincias con datos semilla
-dirSemg = dirSem + "\\programas\\semillas\\estructura_GDBs"
-dirSemf = dirSem + "\\programas\\semillas\\control_cambios"
+    dirSem = arcpy.GetParameterAsText(4) # directorio con provincias con datos semilla
+    dirSemg = dirSem + "\\programas\\semillas\\estructura_GDBs"
+    dirSemf = dirSem + "\\programas\\semillas\\control_cambios"
 
-dirHist = arcpy.GetParameterAsText(5) # directorio para historicos Valentin Beato
-FFiltros = arcpy.GetParameterAsText(6) #fichero de filtros irregulares
+    dirHist = arcpy.GetParameterAsText(5) # directorio para historicos Valentin Beato
+    FFiltros = arcpy.GetParameterAsText(6) #fichero de filtros irregulares
 
-provIni = arcpy.GetParameterAsText(7) # numero de provincia partir del que se quiere procesar
+    provIni = arcpy.GetParameterAsText(7) # numero de provincia partir del que se quiere procesar
 
-anio = arcpy.GetParameterAsText(8) # año a procesar
-codMes = arcpy.GetParameterAsText(9) # mes a procesar
+    anio = arcpy.GetParameterAsText(8) # aï¿½o a procesar
+    codMes = arcpy.GetParameterAsText(9) # mes a procesar
 
-Prepara = arcpy.GetParameterAsText(10) # para que ejecute el bloque de preparacion
-Procesa = arcpy.GetParameterAsText(11) # para que ejecute el bloque de procesamiento
-Proinc = arcpy.GetParameterAsText(12) # para que ejecute el bloque de incendios
-Prosue = arcpy.GetParameterAsText(13) # para que ejecute el bloque de suelo
-Proveg = arcpy.GetParameterAsText(14) # para que ejecute el bloque de vegetacion
-Provegfil = arcpy.GetParameterAsText(15) # para que ejecute el bloque de filtro de veg
-Prodeh = arcpy.GetParameterAsText(16) # para que ejecute el bloque de dehesa
-ProespCA = arcpy.GetParameterAsText(17) # para que ejecute el bloque de especie CA
-Proesp = arcpy.GetParameterAsText(18) # para que ejecute el bloque de especie total
-Provegesp = arcpy.GetParameterAsText(19) # para que ejecute el bloque de vegetacion con especie
-Proca = arcpy.GetParameterAsText(20) # para que ejecute el bloque de CA
-ProGDB = arcpy.GetParameterAsText(21) # prepara GDB limpia
-ProFin = arcpy.GetParameterAsText(22) # prepara cambios final
+    Prepara = arcpy.GetParameterAsText(10) # para que ejecute el bloque de preparacion
+    Procesa = arcpy.GetParameterAsText(11) # para que ejecute el bloque de procesamiento
+    Proinc = arcpy.GetParameterAsText(12) # para que ejecute el bloque de incendios
+    Prosue = arcpy.GetParameterAsText(13) # para que ejecute el bloque de suelo
+    Proveg = arcpy.GetParameterAsText(14) # para que ejecute el bloque de vegetacion
+    Provegfil = arcpy.GetParameterAsText(15) # para que ejecute el bloque de filtro de veg
+    Prodeh = arcpy.GetParameterAsText(16) # para que ejecute el bloque de dehesa
+    ProespCA = arcpy.GetParameterAsText(17) # para que ejecute el bloque de especie CA
+    Proesp = arcpy.GetParameterAsText(18) # para que ejecute el bloque de especie total
+    Provegesp = arcpy.GetParameterAsText(19) # para que ejecute el bloque de vegetacion con especie
+    Proca = arcpy.GetParameterAsText(20) # para que ejecute el bloque de CA
+    ProGDB = arcpy.GetParameterAsText(21) # prepara GDB limpia
+    ProFin = arcpy.GetParameterAsText(22) # prepara cambios final
+    
+else:
+    print("--- EJECUTANDO MODO TOOLBOX ARCMAP ---")
+    dirPrin = arcpy.GetParameterAsText(0) # directorio de trabajo (ACTUALIZA_rasters)
+    dirIni =  arcpy.GetParameterAsText(1) # directorio donde provincias con datos iniciales (Ruth-16_Cambios_mensuales)
+    dirFin = arcpy.GetParameterAsText(2) # directorio con provincias que actualiza (RASTERS_CAP)
+    dirLimp = arcpy.GetParameterAsText(3) # directorio donde prepara GDBs para geoprocesos (fss)
+
+    dirSem = arcpy.GetParameterAsText(4) # directorio con provincias con datos semilla
+    dirSemg = dirSem + "\\programas\\semillas\\estructura_GDBs"
+    dirSemf = dirSem + "\\programas\\semillas\\control_cambios"
+
+    dirHist = arcpy.GetParameterAsText(5) # directorio para historicos Valentin Beato
+    FFiltros = arcpy.GetParameterAsText(6) #fichero de filtros irregulares
+
+    provIni = arcpy.GetParameterAsText(7) # numero de provincia partir del que se quiere procesar
+
+    anio = arcpy.GetParameterAsText(8) # aï¿½o a procesar
+    codMes = arcpy.GetParameterAsText(9) # mes a procesar
+
+    Prepara = arcpy.GetParameterAsText(10) # para que ejecute el bloque de preparacion
+    Procesa = arcpy.GetParameterAsText(11) # para que ejecute el bloque de procesamiento
+    Proinc = arcpy.GetParameterAsText(12) # para que ejecute el bloque de incendios
+    Prosue = arcpy.GetParameterAsText(13) # para que ejecute el bloque de suelo
+    Proveg = arcpy.GetParameterAsText(14) # para que ejecute el bloque de vegetacion
+    Provegfil = arcpy.GetParameterAsText(15) # para que ejecute el bloque de filtro de veg
+    Prodeh = arcpy.GetParameterAsText(16) # para que ejecute el bloque de dehesa
+    ProespCA = arcpy.GetParameterAsText(17) # para que ejecute el bloque de especie CA
+    Proesp = arcpy.GetParameterAsText(18) # para que ejecute el bloque de especie total
+    Provegesp = arcpy.GetParameterAsText(19) # para que ejecute el bloque de vegetacion con especie
+    Proca = arcpy.GetParameterAsText(20) # para que ejecute el bloque de CA
+    ProGDB = arcpy.GetParameterAsText(21) # prepara GDB limpia
+    ProFin = arcpy.GetParameterAsText(22) # prepara cambios final
 
 
 # para que machaque si existen
@@ -61,7 +96,7 @@ cambiainc = 0
 #*************************************
 
 if Prepara == "true":
-    arcpy.AddMessage("Ejecuto el bloque de PREPARACIÓN (genera carpetas, copia datos iniciales,...")
+    arcpy.AddMessage("Ejecuto el bloque de PREPARACIï¿½N (genera carpetas, copia datos iniciales,...")
     arcpy.AddMessage("****************************************************************************")
 
     # chequea si existe directorio en datos ori para este mes y si no crea
@@ -428,7 +463,7 @@ if Procesa == "true":
                         arcpy.CalculateField_management("cc_lyr","FICH_CONTR","'CambiosTot_M"+ anio + codMes + "'", "PYTHON")
 
                         # sustituyo en historicos
-                        arcpy.AddMessage("Sustituyo en Históricos de Beato")
+                        arcpy.AddMessage("Sustituyo en Histï¿½ricos de Beato")
                         if arcpy.Exists(dirHist + "\\prov" + codprov + "\\prov" + codprov + ".gdb\\GFSUE_" + codprov):
                             arcpy.CopyRaster_management(dirHist + "\\prov" + codprov + "\\prov" + codprov + ".gdb\\GFSUE_" + codprov, dirHist + "\\prov" + codprov + "\\prov" + codprov + ".gdb\\GFSUE_" + codprov + "_M" + str(anio + codMes) )
                             arcpy.Delete_management(dirHist + "\\prov" + codprov + "\\prov" + codprov + ".gdb\\GFSUE_" + codprov)
@@ -465,7 +500,7 @@ if Procesa == "true":
                     shp_vegp = arcpy.FeatureClassToFeatureClass_conversion(shp_tveg,dirTrab + "\\PROYE","pf_veg" ) #aseguro proyeccion y extension
 
                     arcpy.MakeFeatureLayer_management(shp_vegp,"lyrVeg")
-                    arcpy.SelectLayerByAttribute_management("lyrVeg" , "NEW_SELECTION", "\"C_SUE\" <> 1 or \"C_MAT\" <> 2 or \"C_ARB\" <> 3 or \"C_EDI\" <> 4 or \"C_AGU\" <> 5") # hace solo si viene algún cambio
+                    arcpy.SelectLayerByAttribute_management("lyrVeg" , "NEW_SELECTION", "\"C_SUE\" <> 1 or \"C_MAT\" <> 2 or \"C_ARB\" <> 3 or \"C_EDI\" <> 4 or \"C_AGU\" <> 5") # hace solo si viene algï¿½n cambio
                     arcpy.AddMessage("Recintos con cambios en vege: " + arcpy.GetCount_management("lyrVeg").getOutput(0))
                     if int(arcpy.GetCount_management("lyrVeg").getOutput(0)) > 0:
                                                     
@@ -522,7 +557,7 @@ if Procesa == "true":
                             gtemp1 = Con(((ras1 > 0) & (ras2 == 1)),ras1)
                             gtemp1.save("gtemp_vegsue")
 
-                            #chequeo que tenga valores y si tiene añado para el mosaico
+                            #chequeo que tenga valores y si tiene aï¿½ado para el mosaico
                             arcpy.BuildRasterAttributeTable_management("gtemp_vegsue", "Overwrite")
                             grdmean = arcpy.GetRasterProperties_management("gtemp_vegsue", "UNIQUEVALUECOUNT")
                             vacio = grdmean.getOutput(0)
@@ -537,7 +572,7 @@ if Procesa == "true":
                             gtemp2 = Con(((ras1 > 0) & (ras2 == 2)),ras1)
                             gtemp2.save("gtemp_vegmat")
 
-                            #chequeo que tenga valores y si tiene añado para el mosaico
+                            #chequeo que tenga valores y si tiene aï¿½ado para el mosaico
                             arcpy.BuildRasterAttributeTable_management("gtemp_vegmat", "Overwrite")
                             grdmean = arcpy.GetRasterProperties_management("gtemp_vegmat", "UNIQUEVALUECOUNT")
                             vacio = grdmean.getOutput(0)
@@ -552,7 +587,7 @@ if Procesa == "true":
                             gtemp3 = Con(((ras1 > 0) & (ras2 == 3)),ras1)
                             gtemp3.save("gtemp_vegarb")
 
-                            #chequeo que tenga valores y si tiene añado para el mosaico
+                            #chequeo que tenga valores y si tiene aï¿½ado para el mosaico
                             arcpy.BuildRasterAttributeTable_management("gtemp_vegarb", "Overwrite")
                             grdmean = arcpy.GetRasterProperties_management("gtemp_vegarb", "UNIQUEVALUECOUNT")
                             vacio = grdmean.getOutput(0)
@@ -567,7 +602,7 @@ if Procesa == "true":
                             gtemp4 = Con(((ras1 > 0) & (ras2 == 4)),ras1)
                             gtemp4.save("gtemp_vegedi")
 
-                            #chequeo que tenga valores y si tiene añado para el mosaico
+                            #chequeo que tenga valores y si tiene aï¿½ado para el mosaico
                             arcpy.BuildRasterAttributeTable_management("gtemp_vegedi", "Overwrite")
                             grdmean = arcpy.GetRasterProperties_management("gtemp_vegedi", "UNIQUEVALUECOUNT")
                             vacio = grdmean.getOutput(0)
@@ -582,7 +617,7 @@ if Procesa == "true":
                             gtemp5 = Con(((ras1 > 0) & (ras2 == 5)), ras1)
                             gtemp5.save("gtemp_vegagu")
 
-                            #chequeo que tenga valores y si tiene añado para el mosaico
+                            #chequeo que tenga valores y si tiene aï¿½ado para el mosaico
                             arcpy.BuildRasterAttributeTable_management("gtemp_vegagu", "Overwrite")
                             grdmean = arcpy.GetRasterProperties_management("gtemp_vegagu", "UNIQUEVALUECOUNT")
                             vacio = grdmean.getOutput(0)
@@ -599,8 +634,8 @@ if Procesa == "true":
                             fictime.write(entrada + '\n')
 
                             if Proveg == "true":
-                                arcpy.AddMessage("** Proceso bloque de Vegetación " + time.ctime())
-                                fictime.write('Proceso bloque de Vegetación ' + time.ctime() + '\n')
+                                arcpy.AddMessage("** Proceso bloque de Vegetaciï¿½n " + time.ctime())
+                                fictime.write('Proceso bloque de Vegetaciï¿½n ' + time.ctime() + '\n')
 
                                 arcpy.AddMessage("GVEG_REC")
                                 arcpy.MosaicToNewRaster_management(entrada,dirTrab,"GVEG_REC", "","", "", "1", "FIRST")
@@ -637,7 +672,7 @@ if Procesa == "true":
 
                                 # cargo en CAMBIOS_Mxx - 
                                 arcpy.AddMessage("Cargo en CambiosVeg")
-                                arcpy.SelectLayerByAttribute_management("lyrVeg" , "NEW_SELECTION", "\"C_SUE\" <> 1 or \"C_MAT\" <> 2 or \"C_ARB\" <> 3 or \"C_EDI\" <> 4 or \"C_AGU\" <> 5") # hace solo si viene algún cambio
+                                arcpy.SelectLayerByAttribute_management("lyrVeg" , "NEW_SELECTION", "\"C_SUE\" <> 1 or \"C_MAT\" <> 2 or \"C_ARB\" <> 3 or \"C_EDI\" <> 4 or \"C_AGU\" <> 5") # hace solo si viene algï¿½n cambio
                                 arcpy.Dissolve_management("lyrVeg", "\\PROYE\\cambia_veg",["PROV", "MUN"], "", "SINGLE_PART","DISSOLVE_LINES")
                 
                                 arcpy.AddField_management("\\PROYE\\cambia_veg", "TIPO_VEG", "TEXT", "","", 3)
@@ -662,7 +697,7 @@ if Procesa == "true":
                                 arcpy.CalculateField_management("cc_lyr","FICH_CONTR","'CambiosTot_M"+ anio + codMes + "'", "PYTHON")
 
                                 # sustituyo en historicos de Beato
-                                arcpy.AddMessage("Sustituyo en Históricos de Beato")
+                                arcpy.AddMessage("Sustituyo en Histï¿½ricos de Beato")
                                 if arcpy.Exists(dirHist + "\\prov" + codprov + "\\prov" + codprov + ".gdb\\GVEG_" + codprov):
                                     arcpy.CopyRaster_management(dirHist + "\\prov" + codprov + "\\prov" + codprov + ".gdb\\GVEG_" + codprov, dirHist + "\\prov" + codprov + "\\prov" + codprov + ".gdb\\GVEG_" + codprov + "_M" + str(anio + codMes) )
                                     arcpy.Delete_management(dirHist + "\\prov" + codprov + "\\prov" + codprov + ".gdb\\GVEG_" + codprov)
@@ -687,7 +722,7 @@ if Procesa == "true":
 
                             if Provegfil == "true":
                                 arcpy.AddMessage("** Proceso bloque de Filtro de vegetacion " + time.ctime())
-                                fictime.write('Proceso bloque de Filtro de vegetación ' + time.ctime() + '\n')
+                                fictime.write('Proceso bloque de Filtro de vegetaciï¿½n ' + time.ctime() + '\n')
 
                                 arcpy.AddMessage("Inicio grid GVEGF y GFVEG ")
                                 fictime.write('Inicio grid GVEGF y GFVEG ' + '\n')
@@ -864,10 +899,10 @@ if Procesa == "true":
                                             if arcpy.Exists("Combine_tmp6"):
                                                 arcpy.Delete_management("Combine_tmp6")
 
-                                        # Resto PROVINCIAS dehesas CM y CL - Analiza tanmaño y zonas de borde de la DEHESA
+                                        # Resto PROVINCIAS dehesas CM y CL - Analiza tanmaï¿½o y zonas de borde de la DEHESA
                                         #**********
                                         else:
-                                            arcpy.AddMessage("Soy CasMan o CasLeon - analizo tamaño y borde de la dehesa")
+                                            arcpy.AddMessage("Soy CasMan o CasLeon - analizo tamaï¿½o y borde de la dehesa")
                                                                                
                                             #genero mascaras de zonas que cambian
                                             arcpy.Buffer_analysis("dehp_lyr", "\\PROYE\\cambia_veg_b100", "100 Meters", "","","ALL")
@@ -1408,8 +1443,8 @@ if Procesa == "true":
                 #*******************************************************
 
                 if Provegesp == "true":
-                    arcpy.AddMessage("** Proceso bloque de Vegetación con especie " + time.ctime())
-                    fictime.write('Proceso bloque de Vegetación con especie ' + time.ctime() + '\n')
+                    arcpy.AddMessage("** Proceso bloque de Vegetaciï¿½n con especie " + time.ctime())
+                    fictime.write('Proceso bloque de Vegetaciï¿½n con especie ' + time.ctime() + '\n')
 
                     arcpy.AddMessage("Inicio grid GFVEGESP ")
                     fictime.write('Inicio grid GFVEGESP ' + '\n')
@@ -1468,7 +1503,7 @@ if Procesa == "true":
                         arcpy.CalculateField_management("cc_lyr","FICH_CONTR","'CambiosTot_M"+ anio + codMes + "'", "PYTHON")
 
             else:
-                arcpy.AddMessage("No hay cambios ni en vegetación, ni en Factor Especie CA")
+                arcpy.AddMessage("No hay cambios ni en vegetaciï¿½n, ni en Factor Especie CA")
             
             #**************************************************************
             # prepara rasters de CA
@@ -1592,9 +1627,9 @@ if Procesa == "true":
 #*******************************************
 if ProFin == "true":
        
-    arcpy.AddMessage("Proceso bloque Generación de fichero final de cambios " + time.ctime())
+    arcpy.AddMessage("Proceso bloque Generaciï¿½n de fichero final de cambios " + time.ctime())
     fictime = open(dirPrin + "\\PROYE\\M" + anio + codMes + "\log_timeF10.txt","a")
-    fictime.write('Proceso bloque Generación de fichero final de cambios ' + time.ctime() + '\n')
+    fictime.write('Proceso bloque Generaciï¿½n de fichero final de cambios ' + time.ctime() + '\n')
 
     arcpy.ClearEnvironment("extent")
     arcpy.env.workspace = dirPrin + "\\PROYE\\M" + anio + codMes

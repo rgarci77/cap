@@ -232,7 +232,7 @@ try:
         vgalt = Raster("gmdt_" + str(codProv)) #20221020
         vgpte = Raster("gpte_" + str(codProv)) #20211116
 
-        vgcsp = Raster("gcsp_" + str(codProv))
+        vgca = Raster("gca_" + str(codProv))
 
         vgfsue = Raster("gfsue_" + str(codProv))
         vgfpte = Raster("gfpte_" + str(codProv))
@@ -528,7 +528,7 @@ try:
                                     arcpy.AddIndex_management("sta13", "Value", "sta13_Value", "UNIQUE","ASCENDING") #20221020
                                     STAT_TXT10 = ZonalStatisticsAsTable("gsigp_muni", "Value",vgpte, "sta10", "NODATA", "MEAN") #20211116
                                     arcpy.AddIndex_management("sta10", "Value", "sta10_Value", "UNIQUE","ASCENDING") #20211116
-                                    STAT_TXT1 = ZonalStatisticsAsTable("gsigp_muni", "Value",vgcsp, "sta1", "NODATA", "MEAN")
+                                    STAT_TXT1 = ZonalStatisticsAsTable("gsigp_muni", "Value",vgca, "sta1", "NODATA", "MEAN")
                                     arcpy.AddIndex_management("sta1", "Value", "sta1_Value", "UNIQUE","ASCENDING")
                                     STAT_TXT2 = ZonalStatisticsAsTable("gsigp_muni", "Value",vgfsue, "sta2", "NODATA", "MEAN")
                                     arcpy.AddIndex_management("sta2", "Value", "sta2_Value", "UNIQUE","ASCENDING")
@@ -655,7 +655,7 @@ try:
                                         arcpy.AddIndex_management("sta13", "Value", "sta13_Value", "UNIQUE","ASCENDING") #20221020
                                         STAT_TXT10 = ZonalStatisticsAsTable("gsigp_muni2", "Value",vgpte, "sta10", "NODATA", "MEAN") #20211116
                                         arcpy.AddIndex_management("sta10", "Value", "sta10_Value", "UNIQUE","ASCENDING") #20211116
-                                        STAT_TXT1 = ZonalStatisticsAsTable("gsigp_muni2", "Value",vgcsp, "sta1", "NODATA", "MEAN")
+                                        STAT_TXT1 = ZonalStatisticsAsTable("gsigp_muni2", "Value",vgca, "sta1", "NODATA", "MEAN")
                                         arcpy.AddIndex_management("sta1", "Value", "sta1_Value", "UNIQUE","ASCENDING")
                                         STAT_TXT2 = ZonalStatisticsAsTable("gsigp_muni2", "Value",vgfsue, "sta2", "NODATA", "MEAN")
                                         arcpy.AddIndex_management("sta2", "Value", "sta2_Value", "UNIQUE","ASCENDING")
@@ -758,7 +758,7 @@ try:
                         # fin del whilw
                         
                         # limpio seleccion del municipio
-                        arcpy.env.extent = vgcsp  #extension
+                        arcpy.env.extent = vgca  #extension
 
                         # arcpy.SelectLayerByAttribute_management("lyshprec", "CLEAR_SELECTION", "")
                         
@@ -775,7 +775,7 @@ try:
                     
                     # if 'vgalt' in locals(): del vgalt
                     # if 'vgpte' in locals(): del vgpte
-                    # if 'vgcsp' in locals(): del vgcsp
+                    # if 'vgca' in locals(): del vgca
                     # if 'vgfsue' in locals(): del vgfsue
                     # if 'vgfpte' in locals(): del vgfpte
                     # if 'vgfveg' in locals(): del vgfveg
@@ -953,7 +953,7 @@ finally:
     
     # Liberar objetos Raster
     for nombre in [
-        "vgalt", "vgpte", "vgcsp",
+        "vgalt", "vgpte", "vgca",
         "vgfsue", "vgfpte", "vgfveg",
         "vgfveges", "vgfinc",
         "gtemp_deh", "gtemp_fespde",
