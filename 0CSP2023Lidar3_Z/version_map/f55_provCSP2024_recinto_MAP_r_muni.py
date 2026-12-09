@@ -657,20 +657,28 @@ try:
                                 arcpy.AddMessage (time.ctime() + " Calculando estadisticas...")
                                 STAT_TXT13 = ZonalStatisticsAsTable("gsigp_muni", "Value",vgalt, "sta13", "NODATA", "MEAN") #20221020
                                 arcpy.AddIndex_management("sta13", "Value", "sta13_Value", "UNIQUE","ASCENDING") #20221020
+
                                 STAT_TXT10 = ZonalStatisticsAsTable("gsigp_muni", "Value",vgpte, "sta10", "NODATA", "MEAN") #20211116
                                 arcpy.AddIndex_management("sta10", "Value", "sta10_Value", "UNIQUE","ASCENDING") #20211116
+
                                 STAT_TXT1 = ZonalStatisticsAsTable("gsigp_muni", "Value",vgcsp, "sta1", "NODATA", "MEAN")
                                 arcpy.AddIndex_management("sta1", "Value", "sta1_Value", "UNIQUE","ASCENDING")
+
                                 STAT_TXT2 = ZonalStatisticsAsTable("gsigp_muni", "Value",vgfsue, "sta2", "NODATA", "MEAN")
                                 arcpy.AddIndex_management("sta2", "Value", "sta2_Value", "UNIQUE","ASCENDING")
+
                                 STAT_TXT3 = ZonalStatisticsAsTable("gsigp_muni", "Value",vgfpte, "sta3", "NODATA", "MEAN")
                                 arcpy.AddIndex_management("sta3", "Value", "sta3_Value", "UNIQUE","ASCENDING")
+
                                 STAT_TXT4 = ZonalStatisticsAsTable("gsigp_muni", "Value",vgfveg, "sta4", "NODATA", "MEAN")
                                 arcpy.AddIndex_management("sta4", "Value", "sta4_Value", "UNIQUE","ASCENDING")
+
                                 STAT_TXT5 = ZonalStatisticsAsTable("gsigp_muni", "Value",vgfveges, "sta5", "NODATA", "MEAN")
                                 arcpy.AddIndex_management("sta5", "Value", "sta5_Value", "UNIQUE","ASCENDING")
+
                                 STAT_TXT6 = ZonalStatisticsAsTable("gsigp_muni", "Value",vgfinc, "sta6", "NODATA", "MEAN") 
                                 arcpy.AddIndex_management("sta6", "Value", "sta6_Value", "UNIQUE","ASCENDING")
+                                
                                 if existe_GFESPDE: #20211111
                                     arcpy.AddMessage (time.ctime() + " Procesando GFEPDE...")
                                     STAT_TXT11 = ZonalStatisticsAsTable("gsigp_muni", "Value",gtemp_deh, "sta11", "DATA", "MEAN") #20211125 
@@ -678,20 +686,17 @@ try:
                                     STAT_TXT7 = ZonalStatisticsAsTable("gsigp_muni", "Value",gtemp_fespde, "sta7", "DATA", "MEAN") #20211111 
                                     arcpy.AddIndex_management("sta7", "Value", "sta7_Value", "UNIQUE","ASCENDING") #20211111
                                     
-                                    
-                                    # # Cargo las estadísticas de dehesa en memoria
-                                    # dic_deh = {}
-                                    # with arcpy.da.SearchCursor("sta11", ["Value", "MEAN"]) as cursor:
-                                    #     for valor, media in cursor:
-                                    #         dic_deh[valor] = media
+                                    # Cargo las estadísticas en memoria
+                                    dic_deh = {}
+                                    with arcpy.da.SearchCursor("sta11", ["Value", "MEAN"]) as cursor:
+                                        for valor, media in cursor:
+                                            dic_deh[valor] = media
 
-                                    # # Cargo las estadísticas de FESPDE en memoria
-                                    # dic_fespde = {}
-                                    # with arcpy.da.SearchCursor("sta7", ["Value", "MEAN"]) as cursor:
-                                    #     for valor, media in cursor:
-                                    #         dic_fespde[valor] = media
-                                    
-                                    
+                                    # Cargo las estadísticas de FESPDE en memoria
+                                    dic_fespde = {}
+                                    with arcpy.da.SearchCursor("sta7", ["Value", "MEAN"]) as cursor:
+                                        for valor, media in cursor:
+                                            dic_fespde[valor] = media                                   
                                     
                                 if existe_GFESPES: #20211111
                                     arcpy.AddMessage (time.ctime() + " Procesando GFESPES...")
@@ -699,11 +704,30 @@ try:
                                     arcpy.AddIndex_management("sta12", "Value", "sta12_Value", "UNIQUE","ASCENDING") #20211125
                                     STAT_TXT8 = ZonalStatisticsAsTable("gsigp_muni", "Value",gtemp_fespes, "sta8", "DATA", "MEAN") #20211111 
                                     arcpy.AddIndex_management("sta8", "Value", "sta8_Value", "UNIQUE","ASCENDING") #20211111
+                                    
+                                    # Cargo las estadísticas en memoria
+                                    dic_esp = {}
+                                    with arcpy.da.SearchCursor("sta12", ["Value", "MEAN"]) as cursor:
+                                        for valor, media in cursor:
+                                            dic_esp[valor] = media
+
+                                    # Cargo las estadísticas de FESPDE en memoria
+                                    dic_fespes = {}
+                                    with arcpy.da.SearchCursor("sta8", ["Value", "MEAN"]) as cursor:
+                                        for valor, media in cursor:
+                                            dic_fespes[valor] = media  
+
                                 if existe_GFESP: #20211111
                                     arcpy.AddMessage (time.ctime() + " Procesando GFESP...")
                                     STAT_TXT9 = ZonalStatisticsAsTable("gsigp_muni", "Value",gtemp_fesp, "sta9", "DATA", "MEAN") #20211111 
                                     arcpy.AddIndex_management("sta9", "Value", "sta9_Value", "UNIQUE","ASCENDING") #20211111
 
+                                    # Cargo las estadísticas de FESPDE en memoria
+                                    dic_fesp = {}
+                                    with arcpy.da.SearchCursor("sta9", ["Value", "MEAN"]) as cursor:
+                                        for valor, media in cursor:
+                                            dic_fesp[valor] = media 
+                                            
                                 # cargo en el shape de recintos inicial 
                                 arcpy.AddMessage (time.ctime() + " Copiando el resultado a la feature class precfe")
 
@@ -735,22 +759,9 @@ try:
                                     arcpy.AddJoin_management("lyshprec","ID_UNICO","sta13","Value","KEEP_COMMON") #20221020
                                     arcpy.CalculateField_management("lyshprec","ALT_NEW","!sta13.MEAN!", "PYTHON") #20221020
 
-                                    if existe_GFESPDE: #20211111
-                                        arcpy.AddMessage (time.ctime() + " Procesando GFESPDE...")
                                         
-                                        # Actualizo los dos campos recorriendo los recintos una sola vez
-                                        # with arcpy.da.UpdateCursor("lyshprec",["ID_UNICO", "POR_DEH", "POR_FESPDE"]) as cursor:
-                                        #     for fila in cursor:
-                                        #         id_unico = fila[0]
-
-                                        #         if id_unico in dic_deh and dic_deh[id_unico] is not None:
-                                        #             fila[1] = dic_deh[id_unico] * 100
-
-                                        #         if id_unico in dic_fespde and dic_fespde[id_unico] is not None:
-                                        #             fila[2] = dic_fespde[id_unico] * 100
-
-                                        #     cursor.updateRow(fila)
-        
+                                    if existe_GFESPDE: #20211111
+                                        arcpy.AddMessage (time.ctime() + " Procesando GFESPDE...")       
                                         arcpy.AddJoin_management("lyshprec","ID_UNICO","sta11","Value","KEEP_COMMON") #20211125
                                         arcpy.CalculateField_management("lyshprec","POR_DEH","!sta11.MEAN! * 100", "PYTHON")  #20211125
                                         arcpy.AddJoin_management("lyshprec","ID_UNICO","sta7","Value","KEEP_COMMON") #20211111
@@ -770,8 +781,8 @@ try:
 
                                 finally:
                                     
-                                    arcpy.RemoveJoin_management("lyshprec")
-
+                                    arcpy.RemoveJoin_management("lyshprec")                            
+                                        
                                 arcpy.env.mask = None
                                 arcpy.env.snapRaster = None
                             
