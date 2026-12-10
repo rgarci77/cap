@@ -759,7 +759,6 @@ try:
                                     arcpy.AddJoin_management("lyshprec","ID_UNICO","sta13","Value","KEEP_COMMON") #20221020
                                     arcpy.CalculateField_management("lyshprec","ALT_NEW","!sta13.MEAN!", "PYTHON") #20221020
 
-                                        
                                     if existe_GFESPDE: #20211111
                                         arcpy.AddMessage (time.ctime() + " Procesando GFESPDE...")       
                                         arcpy.AddJoin_management("lyshprec","ID_UNICO","sta11","Value","KEEP_COMMON") #20211125
@@ -826,7 +825,7 @@ try:
                                     arcpy.env.extent = "gsigp_muni2"  #extension
                                     arcpy.env.snapRaster = "gsigp_muni2" # cuadrar los raster
                                     arcpy.env.mask = "gsigp_muni2" # mascara
-                                    arcpy.env.cellSize = 0.5 #tama�o celda
+                                    arcpy.env.cellSize = 0.5 #tamaño celda
                                 
                                     arcpy.AddMessage (time.ctime() + " Calculando estadisticas...")
                                     STAT_TXT13 = ZonalStatisticsAsTable("gsigp_muni2", "Value",vgalt, "sta13", "NODATA", "MEAN") #20221020
@@ -860,14 +859,12 @@ try:
                                         STAT_TXT9 = ZonalStatisticsAsTable("gsigp_muni2", "Value",gtemp_fesp, "sta9", "DATA", "MEAN") #20211111 
                                         arcpy.AddIndex_management("sta9", "Value", "sta9_Value", "UNIQUE","ASCENDING") #20211111
                                     
-                                    
                                     # cargo en el shape de recintos inicial 
                                     arcpy.AddMessage (time.ctime() + " Copiando el resultado a la feature class precfe")
 
                                     arcpy.SelectLayerByAttribute_management("lyshprec", "CLEAR_SELECTION")
 
                                     try:
-                                        
                                         arcpy.AddJoin_management("lyshprec","ID_UNICO","sta1","Value","KEEP_COMMON")
                                         # arcpy.AddMessage("seleccion para calcular: " + arcpy.GetCount_management("lyshprec").getOutput(0))
                                         arcpy.CalculateField_management("lyshprec","CSP","!sta1.MEAN! / 10000", "PYTHON")
